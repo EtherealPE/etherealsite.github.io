@@ -40,6 +40,8 @@ h1{margin:0}
 .btn{display:inline-block;font-size:1.6rem;line-height:1;padding:.95rem 1.35rem;border:0;cursor:pointer;text-decoration:none;color:var(--coal);background:var(--fire);box-shadow:inset 0 3px #ffd66e,inset 0 -4px #d84e28}
 .btn:hover{background:#ffb04e}
 .btn:active{box-shadow:inset 0 4px #d84e28}
+.btn.gold{background:#ffd66e;box-shadow:inset 0 3px #fff4be,inset 0 -4px #d68a28}
+.btn.gold:hover{background:#ffe08e}
 .btn.quiet{color:var(--text);background:#2c1c2a;box-shadow:inset 0 3px #4a3042,inset 0 -4px #170e18}
 .btn.quiet:hover{background:#392536}
 
@@ -65,6 +67,14 @@ section{padding-block:clamp(3.5rem,9vw,6rem)}
 .addr span{min-width:0;overflow-wrap:anywhere}
 .addr b{display:block;font-size:.85rem;font-weight:400;color:var(--soft)}
 .addr .btn{font-size:1.35rem;padding:.6rem .85rem;flex:none}
+.vote{background:#ffc446;color:var(--coal);padding-block:clamp(2.2rem,5vw,3.2rem)}
+.vote .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2.5rem}
+.vote .wrap div{flex:1 1 320px}
+.vote h2{color:var(--coal);margin-bottom:.5rem}
+.vote p{margin:0}
+.vote .btn{font-size:2.1rem;padding:1.1rem 1.9rem;color:#ffd66e;background:var(--coal);box-shadow:inset 0 3px #5a2a24,inset 0 -4px #120706}
+.vote .btn:hover{background:#3a1a17}
+.vote :focus-visible{outline-color:var(--coal)}
 footer{padding:2rem 0 3rem;color:var(--soft);font-size:.95rem;border-top:3px solid var(--line)}
 footer p{margin:0 0 .4rem}
 
@@ -88,8 +98,8 @@ footer p{margin:0 0 .4rem}
     <h1><img class="logo" src="logo.png" width="1120" height="264" alt="Vulkran"></h1>
     <p class="by">by EtherealPE</p>
     <p class="lead">You died a warrior. Build your island in the afterlife, then go down and stop the end of the world.</p>
-    <p>A Minecraft skyblock RPG for Bedrock and Java. Still in development, and open to play.</p>
-    <div class="row"><a class="btn" href="#join">How to join</a><a class="btn quiet" href="https://discord.gg/Z2ZsbvZkbc">Discord</a></div>
+    <p>A Minecraft skyblock RPG for Bedrock and Java. Still in development.</p>
+    <div class="row"><a class="btn" href="#join">How to join</a><a class="btn gold" href="https://vote.etherealpe.com/">Vote for rewards</a><a class="btn quiet" href="https://discord.gg/Z2ZsbvZkbc">Discord</a></div>
   </div></div>
 </header>
 
@@ -136,7 +146,12 @@ footer p{margin:0 0 .4rem}
       <div class="addr"><span><b>Address</b>play.etherealpe.com</span><button class="btn quiet" data-copy="play.etherealpe.com">Copy</button></div>
     </div>
   </div>
-  <p style="margin-top:1.8rem">Stuck, or found something broken? <a href="https://discord.gg/Z2ZsbvZkbc">Tell us on Discord</a>. Want to help? <a href="https://vote.etherealpe.com/">Vote for us</a> and get rewards.</p>
+  <p style="margin-top:1.8rem">Stuck, or found something broken? <a href="https://discord.gg/Z2ZsbvZkbc">Tell us on Discord</a>.</p>
+</div></section>
+<section class="vote"><div class="wrap">
+  <div><h2>Vote every day, get rewards</h2>
+  <p>$2,500, a crate, a day of selling from anywhere and an hour of flying on your island. Two sites, and each one counts.</p></div>
+  <a class="btn" href="https://vote.etherealpe.com/">Vote now</a>
 </div></section>
 </main>
 
@@ -163,7 +178,7 @@ function stars() {
   for (let i = 0; i < w * h / 260; i++) { g.fillStyle = ['#584a5c', '#786878', '#a89696', '#efe6e0'][Math.min(3, r() * r() * 5 | 0)]; g.fillRect(r() * w | 0, r() * h | 0, 1, 1); }
   const a = sky.getBoundingClientRect(), t = document.querySelector('.say').getBoundingClientRect(); // none behind the words
   g.clearRect((t.left - a.left) / k - 4, (t.top - a.top) / k - 4, t.width / k + 8, t.height / k + 8);
-  const x = w * (w < 260 ? .84 : .53) | 0, y = h * (w < 260 ? .5 : .16) | 0, n = 6;
+  const x = w * (w < 260 ? .84 : .53) | 0, y = h * (w < 260 ? .64 : .16) | 0, n = 6;
   for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) if (i * i + j * j <= n * n + 2) {
     const l = -i - j; g.fillStyle = l > 5 ? '#e4f2ff' : l > 0 ? '#a8e0fa' : l > -5 ? '#5ca4e2' : '#2b4f7d'; g.fillRect(x + i, y + j, 1, 1);
   }
