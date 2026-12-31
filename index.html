@@ -179,6 +179,16 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
   setTimeout(() => b.textContent = 'Copy', 1600);
 }));
 
+// ---- the gate opens: Saturday, January 2, 12 PM Pacific
+const GATE = Date.UTC(2027, 0, 2, 20);
+function gateOpens() {
+  document.querySelectorAll('.when').forEach(w => w.textContent = 'Open beta: join now');
+  const row = document.querySelector('.hero .row'), [discord, join] = row.children;
+  row.prepend(join); join.className = 'btn'; discord.className = 'btn gold';
+}
+if (Date.now() >= GATE) gateOpens();
+else if (GATE - Date.now() < 864e5) setTimeout(gateOpens, GATE - Date.now());
+
 // ---- who is in the Discord right now. Without an answer the line stays empty.
 fetch('https://discord.com/api/v10/invites/Z2ZsbvZkbc?with_counts=true').then(r => r.ok ? r.json() : null).then(d => {
   const on = d?.approximate_presence_count, all = d?.approximate_member_count; if (!on || !all) return;
