@@ -45,6 +45,12 @@ h1{margin:0}
 .btn.quiet{color:var(--text);background:#2c1c2a;box-shadow:inset 0 3px #4a3042,inset 0 -4px #170e18}
 .btn.quiet:hover{background:#392536}
 
+.when{display:inline-block;margin:0 0 1rem;padding:.35rem .8rem .4rem;font:400 1.55rem/1.1 "Jersey 10","Atkinson Hyperlegible",system-ui,sans-serif;color:var(--gold);border-left:4px solid var(--fire);background:#2a1520}
+.btn svg{width:1.15em;height:1em;fill:currentColor;vertical-align:-.2em;margin-right:.5rem}
+.crowd{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .55rem;margin:1rem 0 0;color:var(--soft);min-height:1.7em}
+.crowd b{color:var(--text)}
+.crowd i{width:10px;height:10px;background:#4fce7a;box-shadow:0 0 0 3px #4fce7a33}
+
 section{padding-block:clamp(3.5rem,9vw,6rem)}
 .climb{background:var(--dusk)}
 .steps{list-style:none;margin:2rem 0 0;padding:0;max-width:44rem}
@@ -98,8 +104,10 @@ footer p{margin:0 0 .4rem}
     <h1><img class="logo" src="logo.png" width="1120" height="264" alt="Vulkran"></h1>
     <p class="by">by EtherealPE</p>
     <p class="lead">You died a warrior. Build your island in the afterlife, then go down and stop the end of the world.</p>
-    <p>A Minecraft skyblock RPG for Bedrock and Java. Still in development.</p>
-    <div class="row"><a class="btn" href="#join">How to join</a><a class="btn gold" href="https://vote.etherealpe.com/">Vote for rewards</a><a class="btn quiet" href="https://discord.gg/Z2ZsbvZkbc">Discord</a></div>
+    <p class="when">The gate opens Saturday, January 2</p>
+    <p>A free Minecraft skyblock RPG for Java and Bedrock.</p>
+    <div class="row"><a class="btn" href="https://discord.gg/Z2ZsbvZkbc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Join the Discord</a><a class="btn gold" href="#join">How to join</a><a class="btn quiet" href="https://vote.etherealpe.com/">Vote</a></div>
+    <p class="crowd" id="crowd"></p>
   </div></div>
 </header>
 
@@ -131,6 +139,7 @@ footer p{margin:0 0 .4rem}
 
 <section class="join" id="join"><div class="wrap">
   <h2>How to join</h2>
+  <p class="when">Opens Saturday, January 2. Add it now and you're ready.</p>
   <p>Everyone plays on the same server. Our pictures and menus load by themselves when you join.</p>
   <div class="two">
     <div class="card">
@@ -169,6 +178,13 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
   catch { b.textContent = 'Select it'; }
   setTimeout(() => b.textContent = 'Copy', 1600);
 }));
+
+// ---- who is in the Discord right now. Without an answer the line stays empty.
+fetch('https://discord.com/api/v10/invites/Z2ZsbvZkbc?with_counts=true').then(r => r.ok ? r.json() : null).then(d => {
+  const on = d?.approximate_presence_count, all = d?.approximate_member_count; if (!on || !all) return;
+  const b = n => Object.assign(document.createElement('b'), { textContent: n.toLocaleString('en-US') });
+  document.getElementById('crowd').append(document.createElement('i'), b(on), 'online ·', b(all), 'in the Discord');
+}).catch(() => {});
 
 // ---- stars, and the frozen world far away
 const sky = document.getElementById('stars');
